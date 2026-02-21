@@ -50,6 +50,11 @@ func listenControl() {
 }
 
 func handleControl(conn net.Conn) {
+	if tc, ok := conn.(*net.TCPConn); ok {
+		tc.SetKeepAlive(true)
+		tc.SetKeepAlivePeriod(5 * time.Second)
+	}
+
 	addr := conn.RemoteAddr().String()
 	log.Printf("[control] client connected from %s", addr)
 

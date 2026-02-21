@@ -43,6 +43,11 @@ func run(server, token string) error {
 	}
 	defer conn.Close()
 
+	if tc, ok := conn.(*net.TCPConn); ok {
+		tc.SetKeepAlive(true)
+		tc.SetKeepAlivePeriod(5 * time.Second)
+	}
+
 	log.Printf("[client] connected, authenticating")
 	fmt.Fprintf(conn, "HELLO %s\n", token)
 
@@ -79,7 +84,7 @@ func run(server, token string) error {
 
 func pingLoop(conn net.Conn) {
 	for {
-		time.Sleep(30 * time.Second)
+		time.Sleep(5 * time.Second)
 		_, err := fmt.Fprintf(conn, "PING\n")
 		if err != nil {
 			return
