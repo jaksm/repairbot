@@ -1,0 +1,22 @@
+app = "repairbot-cbjt1g"
+primary_region = "fra"
+
+[build]
+
+[[services]]
+  internal_port = 9000
+  protocol = "tcp"
+  [[services.ports]]
+    port = 9000
+
+[[services]]
+  internal_port = 9001
+  protocol = "tcp"
+  [[services.ports]]
+    port = 9001
+
+[[services]]
+  internal_port = 2222
+  protocol = "tcp"
+  [[services.ports]]
+    port = 2222
